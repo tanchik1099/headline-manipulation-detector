@@ -1,0 +1,7 @@
+,bandwagon,clickbait,emotional,exaggeration,fear,neutral
+bandwagon,5,0,0,0,0,0
+clickbait,0,3,0,1,0,1
+emotional,0,0,5,0,0,0
+exaggeration,0,0,0,5,0,0
+fear,0,0,0,0,4,1
+neutral,0,5,0,0,0,0

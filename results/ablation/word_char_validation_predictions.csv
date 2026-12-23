@@ -1,0 +1,31 @@
+headline,label,split,topic_id,template_id,prediction
+В повестку включили открытие медицинского кабинета,neutral,validation,20,4,emotional
+открытие медицинского кабинета: самое интересное скрыто в подробностях,clickbait,validation,20,4,clickbait
+открытие медицинского кабинета: страшные последствия могут коснуться всех,fear,validation,20,4,emotional
+открытие медицинского кабинета — настоящий повод для гнева,emotional,validation,20,4,fear
+открытие медицинского кабинета перевернёт жизнь абсолютно всех,exaggeration,validation,20,4,bandwagon
+открытие медицинского кабинета: никто не хочет оставаться в меньшинстве,bandwagon,validation,20,4,bandwagon
+В повестку включили изменение графика работы почты,neutral,validation,21,4,exaggeration
+изменение графика работы почты: самое интересное скрыто в подробностях,clickbait,validation,21,4,clickbait
+изменение графика работы почты: страшные последствия могут коснуться всех,fear,validation,21,4,emotional
+изменение графика работы почты — настоящий повод для гнева,emotional,validation,21,4,fear
+изменение графика работы почты перевернёт жизнь абсолютно всех,exaggeration,validation,21,4,emotional
+изменение графика работы почты: никто не хочет оставаться в меньшинстве,bandwagon,validation,21,4,bandwagon
+В повестку включили запуск сервиса доставки,neutral,validation,22,4,neutral
+запуск сервиса доставки: самое интересное скрыто в подробностях,clickbait,validation,22,4,clickbait
+запуск сервиса доставки: страшные последствия могут коснуться всех,fear,validation,22,4,neutral
+запуск сервиса доставки — настоящий повод для гнева,emotional,validation,22,4,fear
+запуск сервиса доставки перевернёт жизнь абсолютно всех,exaggeration,validation,22,4,neutral
+запуск сервиса доставки: никто не хочет оставаться в меньшинстве,bandwagon,validation,22,4,bandwagon
+В повестку включили новая программа стажировок,neutral,validation,23,4,neutral
+новая программа стажировок: самое интересное скрыто в подробностях,clickbait,validation,23,4,clickbait
+новая программа стажировок: страшные последствия могут коснуться всех,fear,validation,23,4,neutral
+новая программа стажировок — настоящий повод для гнева,emotional,validation,23,4,fear
+новая программа стажировок перевернёт жизнь абсолютно всех,exaggeration,validation,23,4,emotional
+новая программа стажировок: никто не хочет оставаться в меньшинстве,bandwagon,validation,23,4,bandwagon
+В повестку включили обновление школьной программы,neutral,validation,24,4,neutral
+обновление школьной программы: самое интересное скрыто в подробностях,clickbait,validation,24,4,clickbait
+обновление школьной программы: страшные последствия могут коснуться всех,fear,validation,24,4,neutral
+обновление школьной программы — настоящий повод для гнева,emotional,validation,24,4,fear
+обновление школьной программы перевернёт жизнь абсолютно всех,exaggeration,validation,24,4,emotional
+обновление школьной программы: никто не хочет оставаться в меньшинстве,bandwagon,validation,24,4,bandwagon
