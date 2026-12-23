@@ -1,7 +1,7 @@
 from pathlib import Path
 import streamlit as st
 import pandas as pd
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import make_pipeline, FeatureUnion
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
@@ -12,7 +12,7 @@ st.set_page_config(page_title="Детектор заголовков", page_icon
 def load_model():
     df = pd.read_csv(ROOT / "data/headlines.csv")
     train = df[df.split == "train"]
-    return make_pipeline(TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True),LogisticRegression(max_iter=1000,random_state=42)).fit(train.headline,train.label)
+    return make_pipeline(FeatureUnion([('word', TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True)), ('char', TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),sublinear_tf=True))]),LogisticRegression(max_iter=1000,random_state=42)).fit(train.headline,train.label)
 
 names = {"neutral":"Нейтральный", "clickbait":"Кликбейт", "fear":"Запугивание", "emotional":"Эмоциональное давление", "exaggeration":"Преувеличение", "bandwagon":"Давление большинства"}
 descriptions = {
@@ -33,7 +33,7 @@ examples = {
 }
 
 st.title("Детектор манипулятивных заголовков")
-st.caption("Учебный NLP-проект • TF-IDF + Logistic Regression")
+st.caption("Учебный NLP-проект • Word + Char TF-IDF + Logistic Regression")
 analysis, results, about = st.tabs(["Анализ заголовка", "Эксперименты", "Технология"])
 with analysis:
     st.info("Модель выявляет языковые признаки, но не проверяет истинность новости и намерения автора.")
@@ -69,15 +69,20 @@ with results:
         st.progress(float(row.macro_f1), text=f"{row.method} — Macro-F1: {row.macro_f1:.3f}")
     st.caption("Синтетический тест: 30 заголовков. Метрики взяты из results/metrics.csv, а не вычислены заново.")
     st.warning("На validation базовая модель получила нулевой F1. Высокий тестовый результат не доказывает переносимость на реальные новости.")
+    st.subheader("Сравнение признаков TF-IDF")
+    ablation = pd.read_csv(ROOT / "results/ablation/metrics.csv")
+    st.dataframe(ablation, hide_index=True)
+    st.bar_chart(ablation.pivot(index="method", columns="split", values="macro_f1"))
+    st.caption("Word+Char выбран по validation; внешняя проверка пока не выполнена.")
 with about:
     st.subheader("Как работает детектор")
     st.markdown("""
 1. Из CSV выбираются только строки с split=train.
-2. TF-IDF преобразует текст в числовые признаки слов и пар слов.
+2. TF-IDF объединяет признаки слов (1–2) и символьных n-грамм (3–5).
 3. Логистическая регрессия обучается различать шесть классов.
 4. Для нового заголовка модель вычисляет оценки классов и выбирает наиболее вероятный.
     
-В экспериментах также сравниваются RuBERT-tiny2 и Qwen2.5-0.5B-Instruct в режимах zero-shot и few-shot. В приложении используется только TF-IDF.
+В экспериментах также сравниваются RuBERT-tiny2 и Qwen2.5-0.5B-Instruct в режимах zero-shot и few-shot. В приложении используется комбинированный TF-IDF, выбранный по validation.
     
 **Ограничения:** синтетические данные, маленький тест, один класс на заголовок, отсутствие контекста статьи.
 """)
