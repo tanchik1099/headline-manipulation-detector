@@ -53,7 +53,7 @@ for name,model in models.items():
         pd.DataFrame(classification_report(part.label,pred,labels=labels,output_dict=True,zero_division=0)).T.to_csv(out / f"{name}_{split}_report.csv")
         if name == "word":
             vec = model.steps[0][1]
-            part["known_features"] = [sum(t in vec.vocabulary_ for t in vec.build_analyzer(s)) for s in part.headline]
+            part["known_features"] = [sum(t in vec.vocabulary_ for t in vec.build_analyzer()(s)) for s in part.headline]
             part.to_csv(out / f"{split}_coverage.csv",index=False)
 scores = pd.DataFrame(rows)
 scores.to_csv(out / "metrics.csv",index=False)
